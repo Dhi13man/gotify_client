@@ -6,10 +6,12 @@
 name: Build, Format, Test
 
 on:
-  push:
-    branches: [ main ]
   pull_request:
     branches: [ main ]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 
 permissions:
   contents: read
@@ -28,6 +30,7 @@ jobs:
         with:
           flutter-version: '3.47.2'
           channel: 'stable'
+          cache: true
       
       - name: Install dependencies
         run: flutter pub get
@@ -56,6 +59,7 @@ jobs:
         with:
           flutter-version: '3.47.2'
           channel: 'stable'
+          cache: true
 
       - name: Install dependencies
         run: flutter pub get
